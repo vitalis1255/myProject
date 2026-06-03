@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Shipping Calculator Modification</title>
+        <style>
+            body{
+                font-size: 20px;
+                font-weight: bold;
+                font-family: Arial;
+            }
+            .myCalculator{
+                padding-top: 7px;
+                padding-bottom: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-size: 20px;
+                background-color: rgba(112, 160, 58, 0.664);
+                border: none;
+                border-radius: 2px;
+                color: white;
+                cursor: pointer;
+            }
+            .cost-input{
+                padding: 10px 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <p>Shipping Amazon Calculation</p>
+        <input placeholder="Cost of order" class="js-input cost-input" onkeydown="handleEventCalculator(event);" onkeyup="calculateNumber();">
+
+        <button onclick="calculateNumber();" class="myCalculator">
+            Calculate
+        </button>
+        <p class="js-button"></p>
+        <p class="js-message"></p>
+
+        <script>
+            function handleEventCalculator(event){
+                if(event.key === 'Enter'){
+                    calculateNumber();
+                }
+            }
+            function calculateNumber(){
+                const isElementButton = document.querySelector('.js-input');
+                let cost = isElementButton.value;
+                let costValue = Number(cost);
+                if(costValue < 40){
+                    costValue = costValue + 10;
+                }else if(costValue > 40){
+                    costValue = costValue;
+                }
+                if (costValue < 0){
+                    costValue = `Error: cost value cannot be less than $0`;
+                }
+                document.querySelector('.js-button').innerHTML = `${costValue}`;
+            }
+        </script>
+    </body>
+</html>
